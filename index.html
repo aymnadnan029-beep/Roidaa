@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d12">
+<title>مملكة رويدا | عام جديد وحكاية مستمرة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--bg:#100d12;--panel:#19141b;--gold:#e8c77d;--gold2:#fff0c2;--muted:#c9b9a0;--pink:#d78ca6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#50331e 0,transparent 42%),linear-gradient(180deg,#100d12,#171018 65%,#0d0b10);color:#fff8ec;font-family:Cairo,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 10% 20%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 80% 12%,#f4d68c 50%,transparent 60%),radial-gradient(1px 1px at 65% 70%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 28% 82%,#f4d68c 50%,transparent 60%),radial-gradient(1px 1px at 92% 48%,#fff 50%,transparent 60%);z-index:-1}
+*{ -webkit-tap-highlight-color:transparent }
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:30px 18px}
+.wrap{width:min(900px,100%);margin:auto;text-align:center}
+.kicker{color:var(--gold);letter-spacing:3px;font-size:.78rem}
+.crown{font-size:2.5rem;filter:drop-shadow(0 0 14px #e8c77d88);margin-bottom:8px}
+h1,h2,.serif{font-family:Amiri,Georgia,serif}
+h1{font-size:clamp(3.2rem,12vw,7rem);line-height:1.1;margin:10px 0;color:var(--gold2);text-shadow:0 0 28px #dcae5c55}
+h2{font-size:clamp(2.1rem,7vw,3.8rem);color:var(--gold2);margin:8px 0 14px}
+.lead{font-size:clamp(1rem,3vw,1.25rem);color:#e8d8c2;line-height:2}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px auto 18px;direction:ltr}.time-unit{min-width:76px;padding:12px 10px;border:1px solid #d8b66b66;border-radius:15px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 0 18px #e8c77d0a}.time-unit strong{display:block;color:var(--gold2);font-size:clamp(1.6rem,6vw,2.3rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}.time-unit span{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}.countdown-caption{color:var(--gold);font-size:.9rem;margin-top:18px}.gold-line{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.btn{border:1px solid #f0d58f;background:linear-gradient(135deg,#f7e2a9,#c89b50);color:#24180d;padding:13px 26px;border-radius:999px;font-weight:800;box-shadow:0 8px 30px #d7ad5b2b;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px #d7ad5b55}
+.btn.secondary{background:transparent;color:var(--gold2);box-shadow:none}
+.hidden{display:none!important}
+.card{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #d8b66b55;border-radius:25px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 65px #0007;backdrop-filter:blur(10px)}
+.small{color:var(--muted);font-size:.9rem;line-height:1.9}
+#intro{position:relative}
+#intro .ornament{font-size:1.4rem;color:var(--gold);margin:20px}
+#gameScreen,#memoryScreen,#promiseScreen,#finalScreen{display:none}
+.progress{height:6px;background:#ffffff18;border-radius:10px;overflow:hidden;margin:22px auto;max-width:400px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c28b3f,#fff0b9);transition:width .3s}
+.heart-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:430px;margin:28px auto}
+.heart-tile{aspect-ratio:1;border:1px solid #e8c77d55;border-radius:17px;background:linear-gradient(145deg,#2b1d25,#17131a);color:#e8c77d;font-size:2rem;display:grid;place-items:center;transition:.2s;box-shadow:inset 0 0 20px #e8c77d0b}
+.heart-tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.heart-tile.found{background:linear-gradient(145deg,#5b3827,#291a20);color:#ffe7a6;box-shadow:0 0 25px #e8c77d33}
+.note{min-height:64px;color:#ffe7bd;font-family:Amiri,serif;font-size:1.45rem;line-height:1.7;margin:15px auto;max-width:600px}
+.memory-box{font-family:Amiri,serif;font-size:clamp(1.35rem,4vw,1.8rem);line-height:2.1;color:#fff0dc;text-align:center}
+.promise-list{display:grid;gap:12px;max-width:600px;margin:24px auto}
+.promise{width:100%;text-align:right;border:1px solid #d8b66b66;background:#ffffff08;color:#fff1d5;padding:17px 19px;border-radius:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.promise span:last-child{color:var(--gold);font-size:1.2rem}
+.promise.revealed{background:#d6ad5b16;border-color:var(--gold)}
+.promise em{display:block;color:#e8d8c2;font-style:normal;margin-top:8px;line-height:1.8}
+.final-name{font-size:clamp(3.5rem,13vw,7rem);color:var(--gold2);font-family:Amiri,serif;text-shadow:0 0 35px #e8c77d88}
+.final-message{font-family:Amiri,serif;font-size:clamp(1.5rem,4vw,2rem);line-height:2;color:#fff0dc}
+footer{padding:30px 15px;text-align:center;color:#9e8b78;font-size:.8rem}
+.spark{position:fixed;pointer-events:none;z-index:5;animation:rise 3.8s ease-out forwards;font-size:20px}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh) rotate(35deg) scale(1.3);opacity:0}}
+@media(max-width:430px){.heart-grid{gap:8px}.heart-tile{border-radius:12px;font-size:1.65rem}.screen{padding:22px 14px}}
+</style>
+</head>
+<body>
+<section class="screen" id="intro">
+ <div class="wrap">
+  <div class="crown">♛</div><div class="kicker">رسالة من القلب · ليلة رأس السنة</div>
+  <h1>رويدا</h1>
+  <div class="countdown-caption" id="countdownCaption">باقي على بداية سنتنا الجديدة</div>
+  <div class="countdown" id="countdown" aria-live="polite">
+   <div class="time-unit"><strong id="days">00</strong><span>يوم</span></div>
+   <div class="time-unit"><strong id="hours">00</strong><span>ساعة</span></div>
+   <div class="time-unit"><strong id="minutes">00</strong><span>دقيقة</span></div>
+   <div class="time-unit"><strong id="seconds">00</strong><span>ثانية</span></div>
+  </div>
+  <div class="ornament">✧ ━━━━━━━ ✧</div>
+  <p class="lead serif">إلى ملكة قلبي…<br>في بداية عام جديد، حبيت نفتح لكِ بابًا صغيرًا لعالمنا.</p>
+  <p class="small">فيه لعبة بسيطة، وكلمات من القلب، ووعد للسنة اللي جاية.</p>
+  <button class="btn" onclick="startJourney()">ادخلي عالمنا ♥</button>
+  <div class="gold-line"></div><div class="small">صُنعت بكل الحب لرويدا</div>
+ </div>
+</section>
+
+<section class="screen" id="gameScreen">
+ <div class="wrap">
+  <div class="kicker">الفصل الأول · لعبة القلوب</div>
+  <h2>اجمعي قلوب حكايتنا</h2>
+  <p class="lead">فيه 5 قلوب ذهبية مخبّية… اضغطي عليها واحدًا واحدًا واكتشفي الرسائل اللي داخلها.</p>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="small" id="count">جمعتِ 0 من 5 قلوب</div>
+  <div class="heart-grid" id="heartGrid"></div>
+  <div class="note" id="heartNote" aria-live="polite">كل قلب يحمل سببًا يجعل وجودك أجمل هدية.</div>
+  <button class="btn hidden" id="toMemory" onclick="showMemory()">اكتمل كنزنا… تابعي ♥</button>
+ </div>
+</section>
+
+<section class="screen" id="memoryScreen">
+ <div class="wrap">
+  <div class="kicker">الفصل الثاني · رسالة من القلب</div>
+  <div class="card">
+   <div class="crown">✧</div><h2>إلى رويدا الحبيبة</h2>
+   <div class="memory-box">مع نهاية سنة وبداية سنة جديدة، نبي نقولك إن وجودك في حياتي مش تفصيل عابر… وجودك حكاية نحب نعيش فصولها كلها.<br><br>نبي أيامك تكون مليانة فرح، وقلبك مرتاح، وأحلامك تقرب منك يوم بعد يوم. نبي نضحكوا على تفاصيلنا الصغيرة، ونصنعوا ذكريات جديدة، ونفضلوا نختاروا بعضنا مهما تبدلت السنين.<br><br>شكرًا لأنك أنتِ… ولأن لنا حكاية تستاهل نحتفلوا بيها.</div>
+   <div class="gold-line"></div><p class="small">والأجمل؟ إن الحكاية ما زالت مستمرة…</p>
+   <button class="btn" onclick="showPromises()">شوفي وعودي للسنة الجديدة</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="promiseScreen">
+ <div class="wrap">
+  <div class="kicker">الفصل الثالث · عهود العام الجديد</div>
+  <h2>ثلاثة وعود لكِ</h2>
+  <p class="lead">افتحي كل وعد بالضغط عليه… واحدًا وراء الثاني.</p>
+  <div class="promise-list">
+   <button class="promise" onclick="revealPromise(this)"><span>الوعد الأول</span><span>＋</span><em class="hidden">نسمعك ونفهمك، ونخلي الكلام بيناتنا دايمًا بابًا للقرب مش للبعد.</em></button>
+   <button class="promise" onclick="revealPromise(this)"><span>الوعد الثاني</span><span>＋</span><em class="hidden">ما نستهونوش بالتفاصيل الصغيرة؛ رسالة حلوة، ضحكة، ووقت نخصصوه لبعضنا.</em></button>
+   <button class="promise" onclick="revealPromise(this)"><span>الوعد الثالث</span><span>＋</span><em class="hidden">نفضلوا نختاروا بعضنا، ونكبروا مع بعض، ونصنعوا ذكريات تليق بحكايتنا.</em></button>
+  </div>
+  <button class="btn hidden" id="finalButton" onclick="showFinal()">افتحي المفاجأة الأخيرة ✨</button>
+ </div>
+</section>
+
+<section class="screen" id="finalScreen">
+ <div class="wrap">
+  <div class="kicker">عام جديد… وحب يتجدد</div>
+  <div class="crown">♛</div>
+  <div class="final-name">رويدا</div>
+  <div class="gold-line"></div>
+  <div class="final-message">كل عام وأنتِ حبيبتي،<br>وكل عام وحكايتنا أحلى.<br>أمنيتي للسنة الجديدة بسيطة:<br><strong style="color:#f4d58d">نعيشها مع بعض… ونكتب أجمل فصولنا سوا. ❤️</strong></div>
+  <p class="lead">سنة سعيدة يا ملكة قلبي ✨</p>
+  <button class="btn secondary" onclick="celebrate()">اضغطي لاحتفال أخير 🎆</button>
+  <p class="small" style="margin-top:22px">من شخص يتمنى لكِ عامًا يشبه قلبك: جميلًا ودافئًا.</p>
+ </div>
+</section>
+<footer>♛ &nbsp; صُنعت لرويدا بحب لا تحدّه سنة &nbsp; ♛</footer>
+<script>
+const messages=[
+ "لأن ضحكتك قادرة تبدّل شكل يوم كامل. ❤️",
+ "لأن وجودك يخلي التفاصيل العادية ذكرى حلوة. ✨",
+ "لأنك تستاهلي حبًا يطمن قلبك، كل يوم. 💛",
+ "لأن أحلى خطط المستقبل هي اللي نرسموها سوا. 🌙",
+ "ولأنك أنتِ… وهذا وحده سبب كافي. 👑"
+];
+let found=0;
+// العدّاد مضبوط على توقيت طرابلس، ليبيا (UTC+2)، حتى لو كان جهاز الزائرة مضبوطًا على منطقة زمنية أخرى.
+// بداية 2027 بتوقيت ليبيا (طرابلس، UTC+2)
+const newYearMoment = new Date('2027-01-01T00:00:00+02:00').getTime();
+let newYearCelebrated = false;
+function updateCountdown(){
+ const remaining = Math.max(0, newYearMoment - Date.now());
+ const day = Math.floor(remaining / 86400000);
+ const hour = Math.floor((remaining % 86400000) / 3600000);
+ const minute = Math.floor((remaining % 3600000) / 60000);
+ const second = Math.floor((remaining % 60000) / 1000);
+ document.getElementById('days').textContent=String(day).padStart(2,'0');
+ document.getElementById('hours').textContent=String(hour).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(minute).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(second).padStart(2,'0');
+ if(remaining===0){
+  document.getElementById('countdownCaption').textContent='كل عام وحكايتنا بخير يا رويدا ❤️';
+  if(!newYearCelebrated){newYearCelebrated=true;celebrate(45)}
+ }
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.style.display='none');document.getElementById(id).style.display='flex';window.scrollTo({top:0,behavior:'smooth'})}
+function startJourney(){show('gameScreen');buildGame()}
+function buildGame(){
+ const grid=document.getElementById('heartGrid');grid.innerHTML='';
+ const order=[2,4,0,3,1];
+ order.forEach((n,i)=>{const b=document.createElement('button');b.className='heart-tile';b.setAttribute('aria-label','قلب مخفي');b.innerHTML='✧';b.onclick=()=>{if(b.classList.contains('found'))return;b.classList.add('found');b.innerHTML='♥';found++;document.getElementById('count').textContent=`جمعتِ ${found} من 5 قلوب`;document.getElementById('progressBar').style.width=(found*20)+'%';document.getElementById('heartNote').textContent=messages[n];if(found===5){document.getElementById('toMemory').classList.remove('hidden');document.getElementById('heartNote').textContent='لقيتي كل القلوب… لكن أكبر هدية هي حكايتنا. ❤️';celebrate(18)}};grid.appendChild(b)});
+}
+function showMemory(){show('memoryScreen')}
+function showPromises(){show('promiseScreen')}
+function revealPromise(btn){const em=btn.querySelector('em');em.classList.toggle('hidden');btn.classList.toggle('revealed');btn.querySelector('span:last-of-type').textContent=em.classList.contains('hidden')?'＋':'✓';if(document.querySelectorAll('.promise.revealed em:not(.hidden)').length===3)document.getElementById('finalButton').classList.remove('hidden')}
+function showFinal(){show('finalScreen');celebrate(35)}
+function celebrate(amount=24){for(let i=0;i<amount;i++){const e=document.createElement('span');e.className='spark';e.textContent=['✦','♥','✧','✨'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.bottom='-30px';e.style.animationDelay=(Math.random()*.8)+'s';e.style.fontSize=(14+Math.random()*24)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),4700)}}
+</script>
+</body>
+</html>
